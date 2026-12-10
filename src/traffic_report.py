@@ -4,7 +4,7 @@ class TrafficReport:
 
     def get_total_packets(self):
         return len(self.packet_records)
-    
+
     def get_protocol_counts(self):
         protocol_statistics = {}
         for packet in self.packet_records:
@@ -14,7 +14,7 @@ class TrafficReport:
             else:
                 protocol_statistics[protocol] = 1
         return protocol_statistics
-    
+
     def get_source_ip_counts(self):
         src_ip_statistics = {}
         for packet in self.packet_records:
@@ -24,7 +24,7 @@ class TrafficReport:
             else:
                 src_ip_statistics[ip] = 1
         return src_ip_statistics
-    
+
     def get_destination_ip_counts(self):
         dst_ip_statistics = {}
         for packet in self.packet_records:
@@ -34,7 +34,7 @@ class TrafficReport:
             else:
                 dst_ip_statistics[ip] = 1
         return dst_ip_statistics
-    
+
     def get_destination_port_counts(self):
         destination_port_statistics = {}
         for packet in self.packet_records:
@@ -45,7 +45,7 @@ class TrafficReport:
                 else:
                     destination_port_statistics[port] = 1
         return destination_port_statistics
-    
+
     def get_total_traffic_volume(self):
         total_volume = 0
         for packet in self.packet_records:

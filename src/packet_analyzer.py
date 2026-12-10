@@ -22,10 +22,10 @@ class PacketAnalyzer:
             ip_layer = packet[IPv6]
         else:
             return None
-        
+
         src_ip = ip_layer.src
         dst_ip = ip_layer.dst
-        
+
         if TCP in packet:
             protocol = "TCP"
             src_port = packet[TCP].sport
@@ -36,7 +36,7 @@ class PacketAnalyzer:
             dst_port = packet[UDP].dport
         else:
             protocol = ip_layer.payload.name
-            
+
         packet_size = len(packet)
         return PacketInfo(
             src_ip,
@@ -46,7 +46,9 @@ class PacketAnalyzer:
             dst_port,
             packet_size
         )
+
     def analyze_capture(self):
+        self.packet_records = []
         for packet in self.raw_packets:
             result = self.analyze_packet(packet)
             if result is not None:

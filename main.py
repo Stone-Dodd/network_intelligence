@@ -22,7 +22,7 @@ def packet_summary():
 
     print("\n=== Destination IP Statistics ===")
     for ip, count in report.get_destination_ip_counts().items():
-        print(f"{ip}: {count} packets")
+        print(f"{ip} - {count} packets")
 
     print("\n=== Destination Port Statistics ===")
     for port, count in report.get_destination_port_counts().items():
@@ -30,5 +30,7 @@ def packet_summary():
 
     print("\n=== Traffic Volume ===")
     print(f"Total Network Traffic: {report.get_total_traffic_volume()} bytes")
+
+
 if __name__ == "__main__":
     packet_summary()
