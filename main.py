@@ -1,54 +1,34 @@
-from scapy.all import rdpcap, IP, TCP, UDP
+from src.traffic_report import TrafficReport
+from src.packet_analyzer import PacketAnalyzer
 
 
 def packet_summary():
-    packets = rdpcap("captures/sample.pcap")
-    src_ip = "Unknown"
-    dst_ip = "Unknown"
-    source_ports = "None"
-    destination_ports = "None"
-    total_packets = len(packets)
-    ipv4_count = 0
-    tcp_count = 0
-    udp_count =0
-    other_ipv4_count = 0
+    analyzer = PacketAnalyzer("captures/sample.pcap")
+    analyzer.load_capture()
+    analyzer.analyze_capture()
 
-    for i, packet in packets:
-        if IP in packet:
-            ipv4_count += 1
-            #Source IP
-            src_ip = packet[IP].src
-            #Destination IP
-            dst_ip = packet[IP].dst
-            #Primary transport protocols
-            transport_protocol = packet[IP].payload.name
-            #Extracting the source and destination ports
-            source_ports = ""
-            destination_ports = ""
-            #TCP is present
-            if TCP in packet:
-                tcp_count += 1
-                source_ports = packet[TCP].sport
-                destination_ports = packet[TCP].dport
-            #UDP is present
-            elif UDP in packet:
-                udp_count += 1
-                source_ports = packet[UDP].sport
-                destination_ports = packet[UDP].dport
-            #Other protocols
-            else:
-                other_ipv4_count += 1
-                other_packets = transport_protocol
+    report = TrafficReport(analyzer.packet_records)
 
-        print("\n=== Network Traffic Intelligence ===\n")
-        print(f"{src_ip} --> {dst_ip}")
-        print(f"Source port: {source_ports} | Desintation ports: {destination_ports} ")
-        
-        print("\n=== IPv4 Protocol Summary ===")
-        print(f"Total packets: {total_packets}")
-        print(f"IPv4 packets: {ipv4_count}")
-        print(f"TCP packets: {tcp_count}")
-        print(f"UDP packets: {udp_count}")
-        print(f"Other protocols: {other_ipv4_count}")
+    print("\n=== Network Traffic Intelligence ===")
+    print(f"Total Packets Analyzed: {report.get_total_packets()}")
 
-packet_summary()
+    print("\n=== Protocol Distribution ===")
+    for protocol, count in report.get_protocol_counts().items():
+        print(f"{protocol}: {count} packets")
+
+    print("\n=== Source IP Statistics ===")
+    for ip, count in report.get_source_ip_counts().items():
+        print(f"{ip} - {count} packets")
+
+    print("\n=== Destination IP Statistics ===")
+    for ip, count in report.get_destination_ip_counts().items():
+        print(f"{ip}: {count} packets")
+
+    print("\n=== Destination Port Statistics ===")
+    for port, count in report.get_destination_port_counts().items():
+        print(f"Destination Port {port}: {count} packets")
+
+    print("\n=== Traffic Volume ===")
+    print(f"Total Network Traffic: {report.get_total_traffic_volume()} bytes")
+if __name__ == "__main__":
+    packet_summary()

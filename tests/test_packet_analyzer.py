@@ -18,5 +18,8 @@ def test_analyze_capture():
     print("\n=== Destination Port Counts ===")
     print(report.get_destination_port_counts())
 
+    print("\n=== Total Traffic Volume ===")
+    print(report.get_total_traffic_volume(), "bytes")
+
 if __name__ == "__main__":
     test_analyze_capture()
